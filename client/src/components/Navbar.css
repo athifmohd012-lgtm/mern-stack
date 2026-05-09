@@ -1,0 +1,108 @@
+.navbar {
+  background: rgba(255,255,255,0.76);
+  backdrop-filter: blur(22px) saturate(1.25);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: none;
+}
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--teal-dark);
+  flex-shrink: 0;
+}
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(145deg, #111827 0%, #263044 100%);
+  color: white;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: transform 0.25s var(--motion), background 0.2s, color 0.2s;
+}
+.nav-link:hover { background: rgba(0,102,204,0.08); color: var(--slate); transform: translateY(-1px); }
+.nav-link.active { background: var(--teal-pale); color: var(--teal-dark); }
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+.user-info { display: flex; align-items: center; gap: 10px; }
+.user-avatar {
+  width: 34px; height: 34px; background: #111827; color: white;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; font-family: var(--font-display);
+}
+.user-meta { display: flex; flex-direction: column; line-height: 1.2; }
+.user-name { font-size: 13px; font-weight: 600; color: var(--slate); }
+.user-role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.user-role.admin { color: var(--indigo); }
+.user-role.doctor { color: var(--amber); }
+.user-role.patient { color: var(--teal); }
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--slate);
+  margin-left: auto;
+  border-radius: 10px;
+  transition: background 0.2s, transform 0.2s;
+}
+.hamburger:hover { background: var(--bg); transform: translateY(-1px); }
+@media (max-width: 768px) {
+  .hamburger { display: block; }
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 64px; left: 0; right: 0;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    padding: 12px 16px;
+    gap: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+  .navbar-links.open { display: flex; }
+  .nav-link { width: 100%; }
+  .user-meta { display: none; }
+}
